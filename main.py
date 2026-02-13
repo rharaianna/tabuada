@@ -2,16 +2,14 @@ import time
 from voz import falar, ouvir
 from logica import gerar_pergunta
 
-language = 'pt'
 
 def jogar():
+    language = 'pt'
     pergunta, resposta_correta = gerar_pergunta()
     falar(pergunta, language)
-
-    print("Ouvindo...")
     
     inicio = time.time() # Começa a contar o tempo
-    resposta_usuario = ouvir('input_audio.wav', language) # Aqui o código "espera" você falar
+    resposta_usuario = ouvir(language)
     fim = time.time()
     
     tempo_decorrido = fim - inicio
